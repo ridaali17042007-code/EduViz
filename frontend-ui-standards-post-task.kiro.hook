@@ -1,0 +1,13 @@
+{
+  "enabled": true,
+  "name": "Frontend UI Standards Post-Task Check",
+  "description": "Post-task completion check to ensure any generated frontend layout modules adhere to high-end UI design standards: dark navy/gold theme palette and robust error handling for empty or malformed data frames.",
+  "version": "1",
+  "when": {
+    "type": "postTaskExecution"
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "A spec task has just completed. Review any Python frontend layout modules that were created or modified during this task and verify the following standards are strictly followed:\n\n1. **Dark Theme Palette**: The UI uses a professional dark theme — specifically dark navy backgrounds (e.g., #0A0E1A, #0D1B2A, or similar deep navy tones), gold/amber accents (e.g., #FFD700, #C9A84C, or similar), and crisp, readable typography (e.g., clean sans-serif fonts with high contrast).\n\n2. **Error Handling for Data Frames**: The layout module includes robust error handling for:\n   - Empty data frames (e.g., checks like `if df.empty`, `len(df) == 0`)\n   - Malformed or missing columns (e.g., try/except blocks, `.get()` with defaults, column existence checks)\n   - Null/NaN values that could break rendering\n\nIf any of these standards are missing or violated, clearly identify the issues and suggest specific code corrections to bring the module into compliance. If no frontend layout modules were involved in this task, no action is needed."
+  }
+}

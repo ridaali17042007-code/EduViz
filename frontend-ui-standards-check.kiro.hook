@@ -1,0 +1,16 @@
+{
+  "enabled": true,
+  "name": "Frontend UI Standards Checker",
+  "description": "Checks that newly generated frontend layout modules use a professional dark theme palette (dark navy, gold accents, crisp typography) and include robust error handling for empty or malformed data frames. Triggered on Python file saves and after task completion.",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": [
+      "*.py"
+    ]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Review the recently saved Python file and check if it contains any frontend layout module code. If it does, verify the following standards are strictly followed:\n\n1. **Dark Theme Palette**: The UI uses a professional dark theme — specifically dark navy backgrounds (e.g., #0A0E1A, #0D1B2A, or similar deep navy tones), gold/amber accents (e.g., #FFD700, #C9A84C, or similar), and crisp, readable typography (e.g., clean sans-serif fonts with high contrast).\n\n2. **Error Handling for Data Frames**: The layout module includes robust error handling for:\n   - Empty data frames (e.g., checks like `if df.empty`, `len(df) == 0`)\n   - Malformed or missing columns (e.g., try/except blocks, `.get()` with defaults, column existence checks)\n   - Null/NaN values that could break rendering\n\nIf any of these standards are missing or violated, clearly identify the issues and suggest specific code corrections to bring the module into compliance. If the file does not contain frontend layout code, no action is needed."
+  }
+}
